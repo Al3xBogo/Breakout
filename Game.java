@@ -69,6 +69,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private boolean newBallCounter = false;
     private int newBallTicks = 0;
 
+    private int speedDelta;
+
     /** Remaining lives. */
     private int lives;
     /** True while the left arrow / A key is held. */
@@ -88,6 +90,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private final Sound lifeLostSound;
     private final Sound winSound;
     private final Sound loseSound;
+    private final HighScoreFile highScoreFile;
 
 
 
@@ -104,6 +107,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         score = 0;
         lives = 3;
 
+        speedDelta = 1;
+
         popSound = new Sound("./resources/pop_1.wav");
         paddleSound = new Sound("./resources/wood_small_hollow.wav");
         breakSound = new Sound("./resources/water_drop_synthetic.wav");
@@ -111,29 +116,13 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         loseSound = new Sound("./resources/8_bit_defeated.wav");
         winSound = new Sound("./resources/xylophone_level_complete.wav");
 
+        highScoreFile = new HighScoreFile("./highScore.txt");
+        highScore = Math.max(highScoreFile.read(), 0);
 
-
-        File file = new File("highScore.txt");
 
         /** Reads high score from file highScore.txt and creates the file if it does not exist. */
-        try (Scanner myReader = new Scanner(file)) {
-            if (myReader.hasNextInt()) {
-                int highScoreFromFile = myReader.nextInt();
-                highScore = Math.max(highScoreFromFile, 0);
-            } else {
-                highScore = 0;
-            }
-        } catch (FileNotFoundException e1) {
-            try {
-                FileWriter myWriter = new FileWriter("highScore.txt");
-                myWriter.write("");
-                myWriter.close();
-            } catch (IOException e) {
-                IO.println("ERROR! File did not exist, and some error occurred whilst trying to create highScore.txt!");
-                e1.printStackTrace();
-                e.printStackTrace();
-            }
-        }
+
+
 
 
         gameOver = false;
@@ -253,6 +242,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
 
 
+
+
         checkWinCondition();
     }
 
@@ -287,25 +278,26 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private void checkPaddleCollision() {
         Rectangle ballBounds = ball.getBounds();
         Rectangle paddleBounds = paddle.getBounds();
-        if (paddleBounds.intersects(ballBounds)) {
-            if (ballBounds.getMaxY() > paddleBounds.getMinY() + ball.getDy()) { // Special logic for bouncing the ball from the edges of the paddle.
-                if (ballBounds.x + ballBounds.width + ball.getDx() > paddleBounds.x && ballBounds.x + ball.getDx() + ballBounds.width <= paddleBounds.x + paddleBounds.width / 2) { // Checks if ball is inside left side of paddle
 
-                    // Minus Dx since ball is moving rightward and hitting left side...
-                    ball.setX(paddleBounds.x - ballBounds.width - ball.getDx()); // Teleports to nearest edge (left)
+        if (ballBounds.intersects(paddleBounds)) {
+            ball.setY((int) (paddleBounds.getMinY() - ballBounds.height));
 
-                    ball.setDx(-Math.abs(ball.getDx())); // Sets velocity leftward
-                } else if (ballBounds.x + ball.getDx() > paddleBounds.width / 2 && ballBounds.x + ball.getDx() < paddleBounds.x + paddleBounds.width) { // Checks if ball is inside right side of paddle
-
-                    // Minus Dx since ball is moving leftward and hitting right side...
-                    ball.setX(paddleBounds.x + paddleBounds.width + Math.abs(ball.getDx())); // Teleports to nearest edge (right)
-
-                    ball.setDx(Math.abs(ball.getDx())); // Sets velocity rightward
-                }
+            if (ballBounds.getCenterX() <= paddleBounds.getX() + ((double) paddleBounds.width / 3)) {
+                IO.println("1");
+                ball.setDx(-4*speedDelta);
+                ball.setDy(-2*speedDelta);
+            } else if (ballBounds.x <= paddleBounds.getX() + ((double) 2*paddleBounds.width / 3)) {
+                IO.println("2");
+                ball.setDy(-3*speedDelta);
+                ball.setDx(3*speedDelta*ball.getDx()/Math.abs(ball.getDx()));
+            } else {
+                IO.println("3");
+                ball.setDx(4*speedDelta);
+                ball.setDy(-2*speedDelta);
             }
-            ball.setY(paddleBounds.y - ballBounds.height); // Prevents ball getting stuck in the paddle
-            ball.setDy(-Math.abs(ball.getDy())); // Bounces ball upward
+
             paddleSound.play();
+
         }
 
 
@@ -325,7 +317,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 if (!brick.isDestroyed() && brickBounds.intersects(ballBounds)) {
                     brick.setDestroyed(true);
                     // TODO: Improve ball physics. For now, disabled.
-                    /*
+
                     if(ball.getX() + ball.getBounds().width - ball.getDx() > brickBounds.x && ball.getX() + ball.getDx() < brickBounds.getMaxX()) {
                         ball.bounceY();
                     } else // if (ball.getY() + ball.getBounds().width > brickBounds.x + ball.getDy())
@@ -333,8 +325,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                         ball.bounceX();
                     }
 
-                     */
-                    ball.bounceY();
+
+                    //ball.bounceY();
 
 
                     score += brick.getPoints();
@@ -343,6 +335,12 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                     }
 
                     breakSound.play();
+
+                    if (score > 150 && score <= 350) {
+                        speedDelta = 2;
+                    } else if (score > 350) {
+                        speedDelta = 3;
+                    }
                     return;
                 }
             }
@@ -404,14 +402,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         if (timer != null) {
             timer.stop();
         }
-        try {
-            FileWriter myWriter = new FileWriter("highScore.txt");
-            myWriter.write(Integer.toString(highScore));
-            myWriter.close();
-        } catch (IOException e) {
-            IO.println("An error occurred.");
-            e.printStackTrace();
-        }
+        highScoreFile.write(highScore);
     }
 
     // ================================================================
