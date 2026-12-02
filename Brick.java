@@ -78,4 +78,7 @@ public class Brick {
 
     /** @return the point value of this brick */
     public int getPoints() { return points; }
+
+    /** @return the point value of this brick */
+    public Color getColor() { return color; }
 }
