@@ -30,6 +30,8 @@ public class Brick {
     /** Whether this brick has been destroyed. */
     private boolean destroyed;
 
+
+
     /**
      * Creates a brick at the given position with a point value and color.
      *

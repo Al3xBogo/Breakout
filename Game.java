@@ -90,6 +90,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private final Sound lifeLostSound;
     private final Sound winSound;
     private final Sound loseSound;
+    private final Sound music;
     private final HighScoreFile highScoreFile;
 
 
@@ -115,6 +116,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         lifeLostSound = new Sound("./resources/8_bit_negative.wav");
         loseSound = new Sound("./resources/8_bit_defeated.wav");
         winSound = new Sound("./resources/xylophone_level_complete.wav");
+        music = new Sound("./resources/gridrunner.wav");
 
         highScoreFile = new HighScoreFile("./highScore.txt");
         highScore = Math.max(highScoreFile.read(), 0);
@@ -137,6 +139,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     public void start() {
         timer = new Timer(TICK_MS, this);
         timer.start();
+        music.playLooped();
     }
 
     private void pauseToggle() {

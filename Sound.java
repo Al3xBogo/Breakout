@@ -34,4 +34,13 @@ public class Sound {
         }
 
     }
+
+    public void playLooped() {
+        if (clip != null) {
+            clip.setFramePosition(0); // https://stackoverflow.com/questions/66443421/audiosystem-successfully-plays-clip-but-only-once-lineunavailableexception
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+
+        }
+
+    }
 }
