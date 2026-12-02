@@ -283,15 +283,12 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             ball.setY((int) (paddleBounds.getMinY() - ballBounds.height));
 
             if (ballBounds.getCenterX() <= paddleBounds.getX() + ((double) paddleBounds.width / 3)) {
-                IO.println("1");
                 ball.setDx(-4*speedDelta);
                 ball.setDy(-2*speedDelta);
             } else if (ballBounds.x <= paddleBounds.getX() + ((double) 2*paddleBounds.width / 3)) {
-                IO.println("2");
                 ball.setDy(-3*speedDelta);
                 ball.setDx(3*speedDelta*ball.getDx()/Math.abs(ball.getDx()));
             } else {
-                IO.println("3");
                 ball.setDx(4*speedDelta);
                 ball.setDy(-2*speedDelta);
             }
@@ -336,11 +333,14 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
                     breakSound.play();
 
-                    if (score > 150 && score <= 350) {
-                        speedDelta = 1.5;
+                    speedDelta = (1 + score/300.0);
+                    paddle.setSpeedDelta(speedDelta);
+
+                    /*if (score > 150 && score <= 350) {
+                        speedDelta = 2.5;
                     } else if (score > 350) {
-                        speedDelta = 2;
-                    }
+                        speedDelta = 4;
+                    }*/
                     return;
                 }
             }

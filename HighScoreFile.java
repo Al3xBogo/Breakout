@@ -41,7 +41,7 @@ public class HighScoreFile {
     public void write(int highScore) {
         try {
             FileWriter myWriter = new FileWriter("highScore.txt");
-            myWriter.write(highScore);
+            myWriter.write(Integer.toString(highScore));
             myWriter.close();
         } catch (IOException e) {
             IO.println("An error occurred saving the high score.");

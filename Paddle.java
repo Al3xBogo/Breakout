@@ -18,7 +18,8 @@ public class Paddle {
     /** Height of the paddle in pixels. */
     public static final int HEIGHT = 14;
     /** How many pixels the paddle moves per step. */
-    public static final int SPEED = 7;
+    private double speed;
+    // public static final int SPEED = 7;
 
     /** Top-left x position of the paddle. */
     private int x;
@@ -37,34 +38,35 @@ public class Paddle {
         this.screenWidth = screenWidth;
         this.x = (screenWidth - WIDTH) / 2;
         this.y = screenHeight - 50;
+        speed = 7;
     }
 
     /**
-     * Moves the paddle left by {@link #SPEED} pixels, clamped so it cannot
+     * Moves the paddle left by {@link #speed} pixels, clamped so it cannot
      * leave the left edge of the screen.
      */
     public void moveLeft() {
         if (x >= 0) {
-            if (x <= SPEED) {
+            if (x <= speed) {
                 x = 0;
                 return;
             }
-            x -= SPEED;
+            x -= speed;
 
         }
     }
 
     /**
-     * Moves the paddle right by {@link #SPEED} pixels, clamped so it cannot
+     * Moves the paddle right by {@link #speed} pixels, clamped so it cannot
      * leave the right edge of the screen.
      */
     public void moveRight() {
         if (x <= screenWidth) {
-            if (x >= screenWidth - WIDTH - SPEED) {
+            if (x >= screenWidth - WIDTH - speed) {
                 x = screenWidth - WIDTH; // WIDTH is paddlewidth. It Seems like the 'x' is actually where the leftmost part of the paddle is.
                 return;
             }
-            x += SPEED;
+            x += speed;
 
         }
     }
@@ -93,4 +95,8 @@ public class Paddle {
 
     /** @return the current top-left y position */
     public int getY() { return y; }
+
+    public void setSpeedDelta(double speedDelta) {
+        speed = 7*speedDelta;
+    }
 }
