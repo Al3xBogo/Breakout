@@ -69,7 +69,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private boolean newBallCounter = false;
     private int newBallTicks = 0;
 
-    private int speedDelta;
+    private double speedDelta;
 
     /** Remaining lives. */
     private int lives;
@@ -337,9 +337,9 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                     breakSound.play();
 
                     if (score > 150 && score <= 350) {
-                        speedDelta = 2;
+                        speedDelta = 1.5;
                     } else if (score > 350) {
-                        speedDelta = 3;
+                        speedDelta = 2;
                     }
                     return;
                 }
