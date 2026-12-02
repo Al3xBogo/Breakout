@@ -30,6 +30,8 @@ public class Brick {
     /** Whether this brick has been destroyed. */
     private boolean destroyed;
 
+
+
     /**
      * Creates a brick at the given position with a point value and color.
      *
@@ -78,4 +80,7 @@ public class Brick {
 
     /** @return the point value of this brick */
     public int getPoints() { return points; }
+
+    /** @return the point value of this brick */
+    public Color getColor() { return color; }
 }

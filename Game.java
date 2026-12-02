@@ -9,6 +9,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * The core of the Breakout game: the game loop, rendering, keyboard input, and
@@ -52,9 +54,12 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private Ball ball;
     /** The wall of bricks as a 2D array (null entries mean "no brick here"). */
     private Brick[][] bricks;
+    /** Particles as a ArrayList */
+    private ArrayList<Particle> particles;
 
     // ----- Game state -----
     /** The main game-loop timer. */
+    private Random rand;
     private Timer timer;
     /** Current score. */
     private int score;
@@ -92,6 +97,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private final Sound lifeLostSound;
     private final Sound winSound;
     private final Sound loseSound;
+    private final Sound music;
     private final HighScoreFile highScoreFile;
 
 
@@ -118,6 +124,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         lifeLostSound = new Sound("./resources/8_bit_negative.wav");
         loseSound = new Sound("./resources/8_bit_defeated.wav");
         winSound = new Sound("./resources/xylophone_level_complete.wav");
+        music = new Sound("./resources/gridrunner.wav");
 
         highScoreFile = new HighScoreFile("./highScore.txt");
         highScore = Math.max(highScoreFile.read(), 0);
@@ -132,6 +139,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         won = false;
 
         paddle = new Paddle(WIDTH, HEIGHT);
+        particles = new ArrayList<>();
+        rand = new Random();
         resetBall();
         createBricks();
     }
@@ -140,6 +149,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     public void start() {
         timer = new Timer(TICK_MS, this);
         timer.start();
+        music.playLooped();
     }
 
     private void pauseToggle() {
@@ -231,6 +241,9 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         }
 
         ball.update();
+        for (Particle particle : particles) {
+            particle.update();
+        }
         checkWallCollisions();
         checkPaddleCollision();
         checkBrickCollisions();
@@ -320,6 +333,11 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 Rectangle brickBounds = brick.getBounds();
 
                 if (!brick.isDestroyed() && brickBounds.intersects(ballBounds)) {
+                    /* generate particles */
+                    int particleAmount = rand.nextInt(10,30);
+                    for (int i = 0; i < particleAmount; i++) {
+                        particles.add(new Particle(ball.getX(), ball.getY(), (rand.nextDouble()*4.0-2.0), (rand.nextDouble()*4.0-2.0), brick.getColor()));
+                    }
                     brick.setDestroyed(true);
                     // TODO: Improve ball physics. For now, disabled.
 
@@ -438,6 +456,9 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
         paddle.draw(g);
         ball.draw(g);
+        for (Particle particle : particles) {
+            particle.draw(g);
+        }
         drawHud(g);
 
 
