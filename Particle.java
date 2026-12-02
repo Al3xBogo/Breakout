@@ -16,14 +16,14 @@ public class Particle {
     /** Top-left x position of the ball. */
     private int x;
     /** Top-left y position of the ball. */
-    private int y;
+    public int y;
     private double xx;
     /** Horizontal velocity in pixels per step (negative = left). */
     private double dx;
     /** Vertical velocity in pixels per step (negative = up). */
     private double dy;
     /** color */
-    private Color color;
+    private final Color color;
 
 
 

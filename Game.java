@@ -241,9 +241,6 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         }
 
         ball.update();
-        for (Particle particle : particles) {
-            particle.update();
-        }
         checkWallCollisions();
         checkPaddleCollision();
         checkBrickCollisions();
@@ -261,6 +258,15 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
 
         checkWinCondition();
+
+        for (int i = particles.size() - 1; i >= 0; i--) {
+            Particle particle = particles.get(i);
+            particle.update();
+            if (particle.y > HEIGHT) {
+                particles.remove(particle);
+            }
+        }
+
     }
 
     // ================================================================
@@ -459,6 +465,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         for (Particle particle : particles) {
             particle.draw(g);
         }
+
         drawHud(g);
 
 
