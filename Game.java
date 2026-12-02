@@ -360,7 +360,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
                     breakSound.play();
 
-                    speedDelta = (1 + 0.06*bricksBroken); // With 50 bricks, max speed is 4.0
+                    speedDelta = Math.min((1 + 0.06*bricksBroken), 2.5); // With 50 bricks, max speed is 3.0 Caps out at 2.5
                     paddle.setSpeed(7*speedDelta);
 
                     /*if (score > 150 && score <= 350) {
@@ -493,7 +493,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
         g.setColor(Color.WHITE);
         g.setFont(new Font(Font.SERIF, Font.PLAIN, 14));
-        g.drawString(String.format("Speed multiplier: %.3f", speedDelta), WIDTH - 140, 45);
+        g.drawString(String.format("Speed multiplier: %.2f", speedDelta), WIDTH - 140, 45);
 
 
 

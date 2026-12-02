@@ -10,13 +10,14 @@ import java.awt.Rectangle;
 
 public class Particle {
     /** Diameter of the particle in pixels. */
-    public static final int SIZE = 3;
+    public static final int SIZE = 5;
     /** Vertical acceleration in pixels per step per step (negative = up). */
     public static final double DDY = .2;
     /** Top-left x position of the ball. */
     private int x;
     /** Top-left y position of the ball. */
     private int y;
+    private double xx;
     /** Horizontal velocity in pixels per step (negative = left). */
     private double dx;
     /** Vertical velocity in pixels per step (negative = up). */
@@ -40,12 +41,14 @@ public class Particle {
         this.dx = dx;
         this.dy = dy;
         this.color = color;
+        this.xx = x;
     }
 
     public void update() {
-        x = (int) (x + dx);
+        xx = (xx + dx);
         y = (int) (y + dy);
         dy += DDY;
+        x = (int) xx;
     }
 
     /**
