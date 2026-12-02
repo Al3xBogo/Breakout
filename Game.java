@@ -71,6 +71,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
     private double speedDelta;
 
+    private int bricksBroken;
+
     /** Remaining lives. */
     private int lives;
     /** True while the left arrow / A key is held. */
@@ -108,6 +110,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         lives = 3;
 
         speedDelta = 1;
+        bricksBroken = 0;
 
         popSound = new Sound("./resources/pop_1.wav");
         paddleSound = new Sound("./resources/wood_small_hollow.wav");
@@ -236,8 +239,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         if (newBallTicks > 120) {
             newBallCounter = false;
             newBallTicks = 0;
-            ball.setDx(3);
-            ball.setDy(-3);
+            ball.setDy(-3*speedDelta);
+            ball.setDx(3*speedDelta);
         }
 
 
@@ -255,8 +258,13 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      * Bounces the ball off the left, right, and top walls.
      */
     private void checkWallCollisions() {
-        if (ball.getX() <= 0 || ball.getX() >= WIDTH - ball.SIZE) { // Bounces from left and right edges of screen
-            ball.bounceX();
+        if (ball.getX() <= 0) { // Bounces from left and right edges of screen
+            ball.setX(0);
+            ball.setDx(Math.abs(ball.getDx()));
+            popSound.play();
+        } else if (ball.getX() >= WIDTH - ball.SIZE) {
+            ball.setX(WIDTH-ball.getBounds().width);
+            ball.setDx(-Math.abs(ball.getDx()));
             popSound.play();
         }
 
@@ -330,11 +338,12 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                     if (highScore < score) {
                         highScore = score;
                     }
+                    bricksBroken++;
 
                     breakSound.play();
 
-                    speedDelta = (1 + score/300.0);
-                    paddle.setSpeedDelta(speedDelta);
+                    speedDelta = (1 + 0.06*bricksBroken); // With 50 bricks, max speed is 4.0
+                    paddle.setSpeed(7*speedDelta);
 
                     /*if (score > 150 && score <= 350) {
                         speedDelta = 2.5;
@@ -455,12 +464,18 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         g.drawString("High Score: " + highScore, WIDTH / 2 - 75, 25);
         g.drawString("Lives: " + lives, WIDTH - 110, 25);
 
+
         g.setColor(Color.RED);
         if (!isPaused()) {
             g.drawString("ESC to pause", 10, 50);
         }
 
+        g.setColor(Color.WHITE);
         g.setFont(new Font(Font.SERIF, Font.PLAIN, 14));
+        g.drawString(String.format("Speed multiplier: %.3f", speedDelta), WIDTH - 140, 45);
+
+
+
         if (rPressed && !recentReset) {
             resetTicks++;
             if (resetTicks > 120) {
@@ -482,7 +497,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 resetTicks = 0;
             }
             g.setColor(Color.RED);
-            g.drawString("Are you sure? Press Shift + R " + (5 - rSequence) + " more time" + ((5-rSequence != 1) ? "s" : "") + " to reset high score!", WIDTH / 2 - 175, 45);
+            g.drawString("Are you sure? Press Shift + R " + (5 - rSequence) + " more time" + ((5-rSequence != 1) ? "s" : "") + " to reset high score!", WIDTH / 2 - 145, 45);
         } else if (recentReset) {
             resetTicks++;
             if (resetTicks > 120) {

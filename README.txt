@@ -25,28 +25,33 @@ ENHANCED FEATURES IMPLEMENTED:
      .WAV audio files stored in ./Resources/ and if files aren't
      found, the game will still function
 
+  4. E2 - Increasing Difficulty
+       Speed of ball changes proportionally to the number of bricks broken, up to a max of 4x the original speed.
+
+  5. E1 - Multiple brick types
+       Bricks of colors Blue, Green, Yellow, Orange, and Red, each with different point values when broken.
+
 --------------------------------------------
 CONTRIBUTIONS:
-  Alex:     Created repository on GitHub for working on the game at https://github.com/Al3xBogo/Breakout
+  Alex: Created repository on GitHub for working on the game at https://github.com/Al3xBogo/Breakout
             Implemented Paddle motion and collisions
             Fixed ball interactions with bricks
             Added play/pause interactions
             Implemented persistent high score functionality
-            Implemented game sounds
+            Implemented game sounds as a "Sound" object
             Implemented score reset functionality
             Added pause before new ball
 
-  [Name 2]: Implemented Ball class, wall and paddle
-            collisions, and increasing difficulty.
+  John:     Implemented essential game logic.
+            Simplified overcomplicated code in paddle collision and solved bugs, preventing the balls from getting stuck.
 
-  [Name 3]: Implemented brick collisions, win/lose
-            conditions, HUD, game-over screen, and README.
+
+  Fernando: Refactored x and y velocities into a double instead of an int.
+            Added change in speed depending on bricks broken.
 
 --------------------------------------------
 KNOWN BUGS:
-  - [Describe any bugs you are aware of but could not fix]
-  - [e.g., "Occasionally the ball can clip the corner of a
-     brick and bounce in an unexpected direction."]
+  - Brick pop sound does not play at times when multiple bricks are hit at once.
 
 --------------------------------------------
 COMPILATION & RUNNING:
@@ -55,13 +60,12 @@ COMPILATION & RUNNING:
 
 --------------------------------------------
 REFERENCES:
-  - [List any tutorials, videos, or documentation you used]
-  - [e.g., "Java Swing documentation: docs.oracle.com/..."]
   - Java Read Files Tutorial: https://www.w3schools.com/java/java_files_read.asp
   - Java Write Files Tutorial: https://www.w3schools.com/java/java_files_write.asp
   - Playing Sound in Java: https://www3.ntu.edu.sg/home/ehchua/programming/java/J8c_PlayingSound.html
   - 400+ Sounds Pack: https://ci.itch.io/400-sounds-pack
   - Stackoverflow - Java unreported exception: https://stackoverflow.com/questions/2091589/java-unreported-exception
   - Stackoverflow - AudioSystem successfully plays Clip, but only once - LineUnavailableException: https://stackoverflow.com/questions/66443421/audiosystem-successfully-plays-clip-but-only-once-lineunavailableexception
+  - Stackoverflow - Run function on JFrame close: https://stackoverflow.com/questions/16372241/run-function-on-jframe-close
 
 ============================================

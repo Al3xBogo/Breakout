@@ -96,7 +96,7 @@ public class Paddle {
     /** @return the current top-left y position */
     public int getY() { return y; }
 
-    public void setSpeedDelta(double speedDelta) {
-        speed = 7*speedDelta;
+    public void setSpeed(double speed) {
+        this.speed = speed;
     }
 }
