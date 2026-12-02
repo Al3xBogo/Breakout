@@ -1,4 +1,6 @@
 import javax.swing.JFrame;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 /**
  * Entry point for the Breakout final project.
@@ -24,6 +26,15 @@ public class Breakout {
         window.pack();                                   // size window to the panel
         window.setResizable(false);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        HighScoreFile highScoreFile = new HighScoreFile("highScore.txt");
+
+        window.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                highScoreFile.write(game.getHighScore());
+            }
+        });
+
         window.setLocationRelativeTo(null);              // center on screen
         window.setVisible(true);
 

@@ -19,9 +19,9 @@ public class Ball {
     /** Top-left y position of the ball. */
     private int y;
     /** Horizontal velocity in pixels per step (negative = left). */
-    private int dx;
+    private double dx;
     /** Vertical velocity in pixels per step (negative = up). */
-    private int dy;
+    private double dy;
 
     /**
      * Creates a ball at the given position with the given velocity.
@@ -43,8 +43,8 @@ public class Ball {
      * TODO: (Optional enhancement) add a parameter for an angle from the paddle to bounce the ball off of, kind of like the Google version of ball breaker. Prevents the ball from getting stuck in a loop.
      */
     public void update() {
-        x+=dx;
-        y+=dy;
+        x = (int) (x + dx);
+        y = (int) (y + dy);
     }
 
     /**
@@ -87,16 +87,16 @@ public class Ball {
     /** @return current top-left y position */
     public int getY() { return y; }
     /** @return current horizontal velocity */
-    public int getDx() { return dx; }
+    public double getDx() { return dx; }
     /** @return current vertical velocity */
-    public int getDy() { return dy; }
+    public double getDy() { return dy; }
 
     /** @param x the new top-left x position */
     public void setX(int x) { this.x = x; }
     /** @param y the new top-left y position */
     public void setY(int y) { this.y = y; }
     /** @param dx the new horizontal velocity */
-    public void setDx(int dx) { this.dx = dx; }
+    public void setDx(double dx) { this.dx = dx; }
     /** @param dy the new vertical velocity */
-    public void setDy(int dy) { this.dy = dy; }
+    public void setDy(double dy) { this.dy = dy; }
 }
