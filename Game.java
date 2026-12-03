@@ -3,11 +3,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Scanner;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Random;
@@ -49,33 +44,42 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
     // ----- Game objects -----
     /** The player's paddle. */
-    private Paddle paddle;
+    private final Paddle paddle;
     /** The bouncing ball. */
     private Ball ball;
     /** The wall of bricks as a 2D array (null entries mean "no brick here"). */
     private Brick[][] bricks;
     /** Particles as a ArrayList */
-    private ArrayList<Particle> particles;
+    private final ArrayList<Particle> particles;
 
     // ----- Game state -----
+    /** The random number generator for the particle effects. */
+    private final Random rand;
     /** The main game-loop timer. */
-    private Random rand;
     private Timer timer;
     /** Current score. */
     private int score;
 
-
-    private int highScore = 0; // High score
-    private int resetTicks = 0; // Number of ticks since last 'r' keystroke
+    /** The highest score reached. */
+    private int highScore = 0;
+    /** Number of ticks since last 'Shift + R' keystroke */
+    private int resetTicks = 0;
+    /** Tracks if 'Shift + R' has recently been pressed */
     private boolean rPressed = false;
+    /** Tracks if the high score has recently been reset */
     private boolean recentReset = false;
+    /** Tracks the number of 'Shift + R' keypresses in a row */
     private int rSequence = 0;
 
+    /** Tracks if a new ball is waiting to be launched */
     private boolean newBallCounter = false;
+    /** Number of ticks the new ball has been waiting */
     private int newBallTicks = 0;
 
+    /** Coefficient of the ball's speed. */
     private double speedDelta;
 
+    /** Tracks number of bricks broken */
     private int bricksBroken;
 
     /** Remaining lives. */
@@ -89,15 +93,25 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     /** True if the player won (all bricks cleared). */
     private boolean won;
 
-    private boolean paused; // True if the game is paused (escape pressed)
+    /** True if the game is paused (escape pressed) */
+    private boolean paused;
 
+    /** Sound for hitting a wall */
     private final Sound popSound;
+    /** Sound for hitting the paddle */
     private final Sound paddleSound;
+    /** Sound for breaking a brick */
     private final Sound breakSound;
+    /** Sound for losing a ball */
     private final Sound lifeLostSound;
+    /** Sound for winning the game */
     private final Sound winSound;
+    /** Sound for losing the game */
     private final Sound loseSound;
+    /** Sound for in-game music loop */
     private final Sound music;
+
+    /** Object for reading and storing the high score */
     private final HighScoreFile highScoreFile;
 
 
@@ -130,7 +144,6 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         highScore = Math.max(highScoreFile.read(), 0);
 
 
-        /** Reads high score from file highScore.txt and creates the file if it does not exist. */
 
 
 
@@ -152,6 +165,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         music.playLooped();
     }
 
+    /** Toggles the game pause state */
     private void pauseToggle() {
         if (paused) {
             timer.restart();
@@ -163,22 +177,16 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     }
 
 
-
+    /** @return true if the game is paused */
     public boolean isPaused() {
         return paused;
     }
 
+    /** @return the high score of the game */
     public int getHighScore() {
         return highScore;
     }
 
-    public boolean setHighScore(int highScore) {
-        if (highScore < 0) {
-            return false;
-        }
-        this.highScore = highScore;
-        return true;
-    }
 
     /**
      * Places the ball just above the paddle with an initial upward velocity.
@@ -267,10 +275,14 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             }
         }
 
+        if (newBallCounter) {
+            newBallTicks++;
+        }
+
     }
 
     // ================================================================
-    //  COLLISION LOGIC  (your TODOs)
+    //  COLLISION LOGIC
     // ================================================================
 
     /**
@@ -281,7 +293,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             ball.setX(0);
             ball.setDx(Math.abs(ball.getDx()));
             popSound.play();
-        } else if (ball.getX() >= WIDTH - ball.SIZE) {
+        } else if (ball.getX() >= WIDTH - Ball.SIZE) {
             ball.setX(WIDTH-ball.getBounds().width);
             ball.setDx(-Math.abs(ball.getDx()));
             popSound.play();
@@ -295,12 +307,10 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     }
 
     /**
-     * Bounces the ball upward when it strikes the paddle.
+     * Bounces the ball upward when it strikes the middle of the paddle.
+     * Bounces the ball leftward when it strikes the left side of the paddle.
+     * Bounces the ball rightward when it hits the right side of the paddle.
      *
-     * TODO:
-     *   - (Optional polish) Adjust ball.setDx(...) based on where it hit the
-     *     paddle so the player can aim.
-     * Hint: Rectangle has an intersects(Rectangle) method.
      */
     private void checkPaddleCollision() {
         Rectangle ballBounds = ball.getBounds();
@@ -345,17 +355,13 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                         particles.add(new Particle(ball.getX(), ball.getY(), (rand.nextDouble()*4.0-2.0), (rand.nextDouble()*4.0-2.0), brick.getColor()));
                     }
                     brick.setDestroyed(true);
-                    // TODO: Improve ball physics. For now, disabled.
 
                     if(ball.getX() + ball.getBounds().width - ball.getDx() > brickBounds.x && ball.getX() + ball.getDx() < brickBounds.getMaxX()) {
                         ball.bounceY();
-                    } else // if (ball.getY() + ball.getBounds().width > brickBounds.x + ball.getDy())
+                    } else
                     {
                         ball.bounceX();
                     }
-
-
-                    //ball.bounceY();
 
 
                     score += brick.getPoints();
@@ -369,11 +375,6 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                     speedDelta = Math.min((1 + 0.06*bricksBroken), 2.5); // With 50 bricks, max speed is 3.0 Caps out at 2.5
                     paddle.setSpeed(7*speedDelta);
 
-                    /*if (score > 150 && score <= 350) {
-                        speedDelta = 2.5;
-                    } else if (score > 350) {
-                        speedDelta = 4;
-                    }*/
                     return;
                 }
             }
@@ -382,7 +383,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     }
 
     // ================================================================
-    //  WIN / LOSE LOGIC  (your TODOs)
+    //  WIN / LOSE LOGIC
     // ================================================================
 
     /**
@@ -407,7 +408,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      * a life. When no lives remain, the game ends as a LOSS.
      */
     private void checkLoseCondition() {
-        if (ball.getY()+ball.SIZE>=HEIGHT) {
+        if (ball.getY()+ Ball.SIZE >=HEIGHT) {
             if (lives>0) {
                 newBallCounter = true;
                 lives--;
@@ -439,7 +440,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     }
 
     // ================================================================
-    //  RENDERING  (done for you)
+    //  RENDERING
     // ================================================================
 
     /**
@@ -542,9 +543,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             g.drawString("Press Shift + R to reset high score.", WIDTH / 2 - 85, 45);
         }
 
-        if (newBallCounter) {
-            newBallTicks++;
-        }
+
     }
 
     /**

@@ -24,7 +24,7 @@ public class Paddle {
     /** Top-left x position of the paddle. */
     private int x;
     /** Top-left y position of the paddle (fixed near the bottom). */
-    private int y;
+    private final int y;
     /** Width of the play area, used to clamp movement on screen. */
     private final int screenWidth;
 
@@ -51,7 +51,7 @@ public class Paddle {
                 x = 0;
                 return;
             }
-            x -= speed;
+            x -= (int) speed;
 
         }
     }
@@ -66,7 +66,7 @@ public class Paddle {
                 x = screenWidth - WIDTH; // WIDTH is paddlewidth. It Seems like the 'x' is actually where the leftmost part of the paddle is.
                 return;
             }
-            x += speed;
+            x += (int) speed;
 
         }
     }
@@ -96,6 +96,7 @@ public class Paddle {
     /** @return the current top-left y position */
     public int getY() { return y; }
 
+    /** @param speed the new speed of the paddle */
     public void setSpeed(double speed) {
         this.speed = speed;
     }

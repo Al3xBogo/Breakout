@@ -1,10 +1,9 @@
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Rectangle;
+
 
 /**
  * Particle effect, when it spawns it just goes down with gravity
- *
  * Key Concepts Used: classes/objects, variables, branching.
  */
 
@@ -13,13 +12,14 @@ public class Particle {
     public static final int SIZE = 5;
     /** Vertical acceleration in pixels per step per step (negative = up). */
     public static final double DDY = .2;
-    /** Top-left x position of the ball. */
+    /** Top-left x position of the particle. */
     private int x;
-    /** Top-left y position of the ball. */
+    /** Top-left y position of the particle. */
     public int y;
+    /** Top-left x position as a double of the particle */
     private double xx;
     /** Horizontal velocity in pixels per step (negative = left). */
-    private double dx;
+    private final double dx;
     /** Vertical velocity in pixels per step (negative = up). */
     private double dy;
     /** color */
@@ -28,7 +28,7 @@ public class Particle {
 
 
     /**
-     * Creates a ball at the given position with the given velocity.
+     * Creates a particle at the given position with the given velocity.
      *
      * @param x  starting top-left x position
      * @param y  starting top-left y position
@@ -52,7 +52,7 @@ public class Particle {
     }
 
     /**
-     * Draws the ball.
+     * Draws the particle.
      *
      * @param g the graphics context to draw on
      */
