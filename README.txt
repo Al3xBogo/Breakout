@@ -26,16 +26,14 @@ ENHANCED FEATURES IMPLEMENTED:
      found, the game will still function
 
   4. E2 - Increasing Difficulty
-       Speed of ball changes proportionally to the number of bricks broken, up to a max of 4x the original speed.
+       Speed of ball changes proportionally to the number of bricks broken, up to a max of 2.5x the original speed.
 
   5. E1 - Multiple brick types
        Bricks of colors Blue, Green, Yellow, Orange, and Red, each with different point values when broken.
 
 --------------------------------------------
 CONTRIBUTIONS:
-  Alex: Created repository on GitHub for working on the game at https://github.com/Al3xBogo/Breakout
-            Implemented Paddle motion and collisions
-            Fixed ball interactions with bricks
+  Alex:     Created repository on GitHub for working on the game at https://github.com/Al3xBogo/Breakout
             Added play/pause interactions
             Implemented persistent high score functionality
             Implemented game sounds as a "Sound" object
@@ -44,10 +42,13 @@ CONTRIBUTIONS:
 
   John:     Implemented essential game logic.
             Simplified overcomplicated code in paddle collision and solved bugs, preventing the balls from getting stuck.
-
+            Added in-game music loop.
+            Refined the logic for bouncing ball off the paddle.
 
   Fernando: Refactored x and y velocities into a double instead of an int.
             Added change in speed depending on bricks broken.
+            Added particle effects upon brick breaking.
+            Optimized the game, preventing lag spikes when bricks go off-screen.
 
 --------------------------------------------
 KNOWN BUGS:
